@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorCraft - Color Palette Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="8" r="3" fill="#ef4444"/>
+                    <circle cx="8" cy="14" r="3" fill="#3b82f6"/>
+                    <circle cx="16" cy="14" r="3" fill="#10b981"/>
+                </svg>
+                <span>ColorCraft</span>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="generator">Generator</button>
+                <button class="nav-tab" data-tab="extractor">Image Extractor</button>
+                <button class="nav-tab" data-tab="contrast">Contrast Checker</button>
+                <button class="nav-tab" data-tab="saved">Saved Palettes</button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="random-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10"></polyline>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                    </svg>
+                    Generate
+                </button>
+            </div>
+        </header>
+
+        <!-- Generator Tab -->
+        <section class="tab-content active" id="tab-generator">
+            <div class="palette-container">
+                <div class="palette" id="palette">
+                    <!-- Colors will be rendered here -->
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="control-group">
+                    <label>Palette Mode</label>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="random">Random</button>
+                        <button class="mode-btn" data-mode="monochromatic">Monochromatic</button>
+                        <button class="mode-btn" data-mode="analogous">Analogous</button>
+                        <button class="mode-btn" data-mode="complementary">Complementary</button>
+                        <button class="mode-btn" data-mode="triadic">Triadic</button>
+                        <button class="mode-btn" data-mode="split">Split Comp</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Base Color</label>
+                    <div class="base-color-picker">
+                        <input type="color" id="base-color" value="#6366f1">
+                        <input type="text" id="base-color-text" value="#6366f1">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Number of Colors: <span id="color-count-value">5</span></label>
+                    <input type="range" id="color-count" min="3" max="10" value="5">
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" id="save-palette-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Save Palette
+                    </button>
+                    <button class="btn btn-secondary" id="export-css-btn">Export CSS</button>
+                    <button class="btn btn-secondary" id="export-json-btn">Export JSON</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Extractor Tab -->
+        <section class="tab-content" id="tab-extractor">
+            <div class="extractor-container">
+                <div class="upload-area" id="upload-area">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <p>Drop an image here or click to upload</p>
+                    <span>Supports JPG, PNG, GIF, WebP</span>
+                    <input type="file" id="image-input" accept="image/*" hidden>
+                </div>
+
+                <div class="image-preview-section" id="image-preview-section" style="display: none;">
+                    <div class="image-preview">
+                        <img id="preview-image" src="" alt="Preview">
+                        <canvas id="image-canvas" style="display: none;"></canvas>
+                    </div>
+                    <div class="extracted-colors">
+                        <h3>Extracted Colors</h3>
+                        <div class="extracted-palette" id="extracted-palette"></div>
+                        <button class="btn btn-primary" id="use-extracted-btn">Use This Palette</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contrast Checker Tab -->
+        <section class="tab-content" id="tab-contrast">
+            <div class="contrast-container">
+                <div class="contrast-preview" id="contrast-preview">
+                    <div class="contrast-text">
+                        <h2>Sample Heading</h2>
+                        <p>The quick brown fox jumps over the lazy dog. This is sample text to preview color contrast.</p>
+                        <p class="small-text">Small text example for testing readability at smaller sizes.</p>
+                    </div>
+                </div>
+
+                <div class="contrast-controls">
+                    <div class="color-picker-group">
+                        <div class="picker-item">
+                            <label>Foreground (Text)</label>
+                            <div class="picker-row">
+                                <input type="color" id="fg-color" value="#ffffff">
+                                <input type="text" id="fg-color-text" value="#ffffff">
+                            </div>
+                        </div>
+                        <button class="swap-btn" id="swap-colors-btn" title="Swap Colors">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                        </button>
+                        <div class="picker-item">
+                            <label>Background</label>
+                            <div class="picker-row">
+                                <input type="color" id="bg-color" value="#1a1a2e">
+                                <input type="text" id="bg-color-text" value="#1a1a2e">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contrast-results">
+                        <div class="result-card">
+                            <span class="result-ratio" id="contrast-ratio">--</span>
+                            <span class="result-label">Contrast Ratio</span>
+                        </div>
+                        <div class="wcag-results">
+                            <div class="wcag-item" id="wcag-aa-normal">
+                                <span class="wcag-label">AA Normal</span>
+                                <span class="wcag-status">--</span>
+                            </div>
+                            <div class="wcag-item" id="wcag-aa-large">
+                                <span class="wcag-label">AA Large</span>
+                                <span class="wcag-status">--</span>
+                            </div>
+                            <div class="wcag-item" id="wcag-aaa-normal">
+                                <span class="wcag-label">AAA Normal</span>
+                                <span class="wcag-status">--</span>
+                            </div>
+                            <div class="wcag-item" id="wcag-aaa-large">
+                                <span class="wcag-label">AAA Large</span>
+                                <span class="wcag-status">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Palettes Tab -->
+        <section class="tab-content" id="tab-saved">
+            <div class="saved-container">
+                <div class="saved-header">
+                    <h2>Saved Palettes</h2>
+                    <button class="btn btn-secondary" id="clear-saved-btn">Clear All</button>
+                </div>
+                <div class="saved-palettes" id="saved-palettes">
+                    <p class="empty-state">No saved palettes yet. Generate and save some!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
